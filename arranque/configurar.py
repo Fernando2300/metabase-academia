@@ -4,7 +4,7 @@ import json, os, re, secrets, sys, time, urllib.request, urllib.error
 B = os.environ.get("MB_TESTE", "http://127.0.0.1:3001")
 DB = os.path.abspath(sys.argv[1])
 MAPA = "https://raw.githubusercontent.com/Fernando2300/maps/refs/heads/main/angola.json"
-DOMINIO = "alunos.gconecta.com"   # só identifica o aluno; não é uma caixa de correio
+DOMINIO = "academia.gconecta.com"   # só identifica o aluno; não é uma caixa de correio
 TRAB = os.environ.get("TRAB") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".metabase")
 ACESSO = os.path.join(TRAB, "acesso.json")
 

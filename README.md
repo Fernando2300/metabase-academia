@@ -1,6 +1,6 @@
 # Metabase da Academia Conecta
 
-**Já vês esta página dentro do ambiente?** Olha para o painel de baixo e espera pela palavra **PRONTO**. O Metabase abre num novo separador. Se não abrir, segura **Ctrl** e clica no link que aparece por baixo de PRONTO.
+**Já vês esta página dentro do ambiente?** Olha para o painel de baixo e espera pela palavra **PRONTO**. Depois segura **Ctrl** (Cmd no Mac) e clica no link que aparece por baixo, para abrir o Metabase.
 
 | Para entrar no Metabase | |
 |---|---|

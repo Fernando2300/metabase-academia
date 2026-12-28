@@ -13,9 +13,9 @@ echo "Não feches este separador."
 bash "$RAIZ/arranque/iniciar.sh"
 for _ in $(seq 1 150); do
   if [ -f "$T/pronto" ]; then
-    echo; echo "PRONTO. O Metabase abre num novo separador do navegador."
+    echo; echo "PRONTO."
     if [ -n "${CODESPACE_NAME:-}" ]; then
-      echo "Se não abrir, segura Ctrl (Cmd no Mac) e clica neste link:"
+      echo "Para abrir o Metabase, segura Ctrl (Cmd no Mac) e clica neste link:"
       echo; echo "  https://${CODESPACE_NAME}-3000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
     fi
     echo; echo "  E-mail:         aluno@example.com"; echo "  Palavra-passe:  Kamba-2026-dados"

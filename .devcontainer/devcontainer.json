@@ -1,20 +1,34 @@
 {
   "name": "Metabase - Academia Conecta",
-  "build": { "dockerfile": "Dockerfile" },
-  "hostRequirements": { "cpus": 2, "memory": "8gb" },
-  "postStartCommand": "bash arranque/iniciar.sh",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb"
+  },
   "postAttachCommand": "bash arranque/estado.sh",
   "portsAttributes": {
-    "3000": { "label": "Metabase da Academia", "onAutoForward": "openBrowser" },
-    "3001": { "label": "interno", "onAutoForward": "ignore" }
+    "3000": {
+      "label": "Metabase da Academia",
+      "onAutoForward": "openBrowser"
+    },
+    "3001": {
+      "label": "interno",
+      "onAutoForward": "ignore"
+    }
   },
-  "otherPortsAttributes": { "onAutoForward": "ignore" },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
   "customizations": {
     "vscode": {
       "settings": {
         "workbench.startupEditor": "none",
         "workbench.tips.enabled": false,
-        "security.workspace.trust.enabled": false
+        "security.workspace.trust.enabled": false,
+        "chat.disableAIFeatures": true,
+        "workbench.secondarySideBar.defaultVisibility": "hidden"
       }
     }
   }

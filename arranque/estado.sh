@@ -18,7 +18,9 @@ for _ in $(seq 1 150); do
       echo "Para abrir o Metabase, segura Ctrl (Cmd no Mac) e clica neste link:"
       echo; echo "  https://${CODESPACE_NAME}-3000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
     fi
-    echo; echo "  E-mail:         aluno@example.com"; echo "  Palavra-passe:  Kamba-2026-dados"
+    echo; echo "Os teus dados de acesso:"
+    python3 -c 'import json,sys; a=json.load(open(sys.argv[1])); print("  E-mail:        ", a["email"]); print("  Palavra-passe: ", a["senha"])' "$T/acesso.json"
+    echo "  (Se já mudaste a palavra-passe no Metabase, usa a tua.)"
     exit 0
   fi
   [ -f "$T/erro" ] && falhou

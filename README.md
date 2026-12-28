@@ -2,12 +2,7 @@
 
 **Já vês esta página dentro do ambiente?** Olha para o painel de baixo e espera pela palavra **PRONTO**. Depois segura **Ctrl** (Cmd no Mac) e clica no link que aparece por baixo, para abrir o Metabase.
 
-| Para entrar no Metabase | |
-|---|---|
-| E-mail | `aluno@example.com` |
-| Palavra-passe | `Kamba-2026-dados` |
-
-Esta conta só existe no teu ambiente, que é privado.
+O teu **e-mail** e a tua **palavra-passe** do Metabase aparecem no mesmo sítio. São só teus e foram criados para este ambiente. O e-mail serve apenas para entrar: não recebe mensagens. Podes mudar a palavra-passe no Metabase, nas definições da tua conta.
 
 ## Primeira vez
 1. Entra na tua conta do GitHub.

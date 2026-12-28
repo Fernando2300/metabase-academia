@@ -1,11 +1,21 @@
 #!/usr/bin/env python3
 """Primeira configuração do Metabase: conta local do aluno, base Kamba e mapa de Angola. Pode correr várias vezes."""
-import json, os, sys, time, urllib.request, urllib.error
+import json, os, re, secrets, sys, time, urllib.request, urllib.error
 B = os.environ.get("MB_TESTE", "http://127.0.0.1:3001")
 DB = os.path.abspath(sys.argv[1])
 MAPA = "https://raw.githubusercontent.com/Fernando2300/maps/refs/heads/main/angola.json"
-# Conta só deste ambiente: a porta é privada e só o dono do Codespace lhe acede.
-EMAIL, SENHA = "aluno@example.com", "Kamba-2026-dados"
+DOMINIO = "alunos.gconecta.com"   # só identifica o aluno; não é uma caixa de correio
+TRAB = os.environ.get("TRAB") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".metabase")
+ACESSO = os.path.join(TRAB, "acesso.json")
+
+def criar_acesso():
+    """Conta própria do aluno: nome do GitHub e palavra-passe gerada neste ambiente."""
+    nome = re.sub(r"[^A-Za-z0-9-]", "", os.environ.get("GITHUB_USER", "")) or "aluno"
+    letras = "abcdefghjkmnpqrstuvwxyz"
+    senha = "Kamba-" + "".join(secrets.choice(letras) for _ in range(4)) + "-" + "".join(secrets.choice("23456789") for _ in range(4))
+    a = {"nome": nome, "email": f"{nome.lower()}@{DOMINIO}", "senha": senha}
+    with os.fdopen(os.open(ACESSO, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f: json.dump(a, f)
+    return a
 
 def pedir(m, u, corpo=None, sessao=None):
     h = {"Content-Type": "application/json"}
@@ -23,9 +33,15 @@ for _ in range(240):
 else: sys.exit("O Metabase não arrancou a tempo.")
 
 p = pedir("GET", "/api/session/properties")
+if os.path.exists(ACESSO): A = json.load(open(ACESSO))
+elif p.get("has-user-setup"):   # ambientes criados antes das contas individuais
+    A = {"nome": "Aluno", "email": "aluno@example.com", "senha": "Kamba-2026-dados"}
+    json.dump(A, open(ACESSO, "w"))
+else: A = criar_acesso()
+NOME, EMAIL, SENHA = A["nome"], A["email"], A["senha"]
 if not p.get("has-user-setup"):
     pedir("POST", "/api/setup", {"token": p["setup-token"],
-        "user": {"email": EMAIL, "password": SENHA, "password_confirm": SENHA, "first_name": "Aluno", "last_name": "Academia Conecta", "site_name": "Academia Conecta"},
+        "user": {"email": EMAIL, "password": SENHA, "password_confirm": SENHA, "first_name": NOME, "last_name": "Academia Conecta", "site_name": "Academia Conecta"},
         "prefs": {"site_name": "Academia Conecta", "site_locale": "pt_BR", "allow_tracking": False}})
     print("Conta criada.")
 try: s = pedir("POST", "/api/session", {"username": EMAIL, "password": SENHA})["id"]

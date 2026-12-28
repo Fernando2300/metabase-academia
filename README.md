@@ -12,7 +12,8 @@ Esta conta só existe no teu ambiente, que é privado.
 ## Primeira vez
 1. Entra na tua conta do GitHub.
 2. Abre [este link](https://codespaces.new/Fernando2300/metabase-academia?quickstart=1) e clica no botão verde.
-3. Espera cerca de 5 minutos, sem fechar o separador.
+3. Se aparecer a pergunta **Do you trust the authors of the files in this folder?**, clica em **Trust Folder & Continue**. Os ficheiros são da Academia.
+4. Espera cerca de 5 minutos, sem fechar o separador.
 
 ## Voltar noutro dia
 Usa o mesmo link e escolhe **Resume this codespace**. Demora cerca de 2 minutos. Não cries outro ambiente: o teu trabalho está no primeiro.

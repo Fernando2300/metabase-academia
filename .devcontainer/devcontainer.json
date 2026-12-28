@@ -26,7 +26,6 @@
       "settings": {
         "workbench.startupEditor": "none",
         "workbench.tips.enabled": false,
-        "security.workspace.trust.enabled": false,
         "chat.disableAIFeatures": true,
         "workbench.secondarySideBar.defaultVisibility": "hidden",
         "workbench.activityBar.location": "hidden",

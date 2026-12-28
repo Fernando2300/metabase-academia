@@ -1,23 +1,29 @@
 # Metabase da Academia Conecta
 
-Ambiente do curso de **Análise de Dados**, já com o Metabase 65.12 e a base da Kamba Comercial. Não precisas de instalar nada.
+**Já vês esta página dentro do ambiente?** Olha para o painel de baixo e espera pela palavra **PRONTO**. O Metabase abre num novo separador. Se não abrir, segura **Ctrl** e clica no link que aparece por baixo de PRONTO.
 
-> A Kamba Comercial, os clientes e as vendas são **fictícios**. A inflação, o câmbio e a população são reais.
+| Para entrar no Metabase | |
+|---|---|
+| E-mail | `aluno@example.com` |
+| Palavra-passe | `Kamba-2026-dados` |
 
-## Abrir
+Esta conta só existe no teu ambiente, que é privado.
+
+## Primeira vez
 1. Entra na tua conta do GitHub.
-2. Clica em **Code** (botão verde) > **Codespaces** > **Create codespace on main**.
-3. Espera alguns minutos. O Metabase abre num novo separador.
-4. Entra com `aluno@example.com` e a palavra-passe `Kamba-2026-dados`.
-
-Esta conta só existe no teu ambiente. Mantém a porta 3000 como **Private**.
+2. Abre [este link](https://codespaces.new/Fernando2300/metabase-academia?quickstart=1) e clica no botão verde.
+3. Espera cerca de 5 minutos, sem fechar o separador.
 
 ## Voltar noutro dia
-Vai a [github.com/codespaces](https://github.com/codespaces) e abre **o mesmo** ambiente. Não cries outro: o teu trabalho está no primeiro.
+Usa o mesmo link e escolhe **Resume this codespace**. Demora cerca de 2 minutos. Não cries outro ambiente: o teu trabalho está no primeiro.
 
-## No fim
-- Pára o ambiente em [github.com/codespaces](https://github.com/codespaces) (**...** > **Stop codespace**), para poupar as horas gratuitas.
-- Exporta o teu dashboard em PDF. Um ambiente parado durante 30 dias é apagado.
+## No fim de cada aula
+Guarda o teu trabalho no Metabase. Depois, em [github.com/codespaces](https://github.com/codespaces), clica em **...** > **Stop codespace**, para poupar as horas gratuitas. Não escolhas **Delete**, porque apaga tudo.
 
-## Software incluído
-[Metabase Open Source](https://github.com/metabase/metabase) (AGPL) e [Eclipse Temurin](https://adoptium.net) (GPLv2 com Classpath Exception), sem alterações.
+Um ambiente parado durante 30 dias é apagado. No fim do curso, exporta o teu dashboard em PDF.
+
+---
+
+A Kamba Comercial, os clientes e as vendas são **fictícios**. A inflação, o câmbio e a população são reais.
+
+Software incluído, sem alterações: [Metabase Open Source](https://github.com/metabase/metabase) (AGPL) e [Eclipse Temurin](https://adoptium.net) (GPLv2 com Classpath Exception).

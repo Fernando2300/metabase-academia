@@ -41,4 +41,8 @@ if not any(m.get("name") == "Angola" for m in mapas.values()):
     novos["angola"] = {"name": "Angola", "url": MAPA, "region_key": "Nome_Prov", "region_name": "Nome_Prov"}
     try: pedir("PUT", "/api/setting/custom-geojson", {"value": novos}, s); print("Mapa ligado.")
     except urllib.error.HTTPError as e: print("Aviso: mapa não configurado:", e.code, e.read()[:300])
+# Números e datas à portuguesa: 15 000,50 e 28/12/2026
+if not pedir("GET", "/api/session/properties", sessao=s).get("custom-formatting"):
+    try: pedir("PUT", "/api/setting/custom-formatting", {"value": {"type/Number": {"number_separators": ", "}, "type/Temporal": {"date_style": "D/M/YYYY", "time_style": "HH:mm"}}}, s); print("Formato dos números definido.")
+    except urllib.error.HTTPError as e: print("Aviso: formato não definido:", e.code, e.read()[:300])
 print("Configuração concluída.")

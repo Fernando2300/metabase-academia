@@ -28,7 +28,17 @@
         "workbench.tips.enabled": false,
         "security.workspace.trust.enabled": false,
         "chat.disableAIFeatures": true,
-        "workbench.secondarySideBar.defaultVisibility": "hidden"
+        "workbench.secondarySideBar.defaultVisibility": "hidden",
+        "workbench.activityBar.location": "hidden",
+        "window.commandCenter": false,
+        "workbench.layoutControl.enabled": false,
+        "files.exclude": {
+          ".devcontainer": true,
+          ".metabase": true,
+          "arranque": true,
+          "dados": true,
+          ".gitignore": true
+        }
       }
     }
   }
